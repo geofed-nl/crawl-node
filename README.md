@@ -1,8 +1,8 @@
 # geofed crawl node
 
-Run a node of [geofed](https://github.com/geofed-nl/geofed), the federated local search engine for Dutch gemeenten.
+Run a node of [geofed](https://github.com/geofed-nl/geofed), the federated local search engine.
 
-A **crawl node** indexes the websites of one area, usually a gemeente. It is the lowest level of the federation: no other nodes hang under it.
+A **crawl node** indexes the websites of one area, usually a municipality. It is the lowest level of the federation: no other nodes hang under it.
 
 This repository holds only what you need to run one: Docker Compose, Caddy for HTTPS, and a settings file. The software comes from the [geofed](https://github.com/geofed-nl/geofed) image. Click **Use this template** to make your own copy.
 
