@@ -1,9 +1,9 @@
 # A geofed crawl node with automatic HTTPS. Settings go in .env (copy .env.example).
 services:
   geofed:
-    image: ghcr.io/geofed/geofed:latest
+    image: ghcr.io/geofed-nl/geofed:latest
     # or build it from source:
-    # build: https://github.com/geofed/geofed.git#main
+    # build: https://github.com/geofed-nl/geofed.git#main
     restart: unless-stopped
     environment:
       GEOFED_ROLE: gemeente

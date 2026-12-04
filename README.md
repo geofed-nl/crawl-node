@@ -1,17 +1,17 @@
 # geofed crawl node
 
-Run a node of [geofed](https://github.com/geofed/geofed), the federated local search engine for Dutch gemeenten.
+Run a node of [geofed](https://github.com/geofed-nl/geofed), the federated local search engine for Dutch gemeenten.
 
 A **crawl node** indexes the websites of one area, usually a gemeente. It is the lowest level of the federation: no other nodes hang under it.
 
-This repository holds only what you need to run one: Docker Compose, Caddy for HTTPS, and a settings file. The software comes from the [geofed](https://github.com/geofed/geofed) image. Click **Use this template** to make your own copy.
+This repository holds only what you need to run one: Docker Compose, Caddy for HTTPS, and a settings file. The software comes from the [geofed](https://github.com/geofed-nl/geofed) image. Click **Use this template** to make your own copy.
 
 ## Start
 
 You need a server with Docker, ports 80 and 443 open, and a DNS name pointing at the server.
 
 ```bash
-git clone https://github.com/geofed/crawl-node.git && cd crawl-node
+git clone https://github.com/geofed-nl/crawl-node.git && cd crawl-node
 cp .env.example .env      # fill in GEOFED_HOST and GEOFED_ADMIN_PASSWORD
 docker compose up -d
 ```
@@ -30,7 +30,7 @@ Under **Index**, add the websites of your area and click **Alles indexeren**.
 
 ## Under a domain
 
-If the federation runs under one domain (e.g. `geofed.nl`), its DNS owner gives this node its name, for example `vught.noord-brabant.geofed.nl`. Set `GEOFED_HOST` to that name and `GEOFED_DOMAIN` to the domain. See [docs/DEPLOY.md](https://github.com/geofed/geofed/blob/main/docs/DEPLOY.md).
+If the federation runs under one domain (e.g. `geofed.nl`), its DNS owner gives this node its name, for example `vught.noord-brabant.geofed.nl`. Set `GEOFED_HOST` to that name and `GEOFED_DOMAIN` to the domain. See [docs/DEPLOY.md](https://github.com/geofed-nl/geofed/blob/main/docs/DEPLOY.md).
 
 ## Keep it running
 
