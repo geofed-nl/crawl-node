@@ -1,0 +1,26 @@
+# A geofed crawl node with automatic HTTPS. Settings go in .env (copy .env.example).
+services:
+  geofed:
+    image: ghcr.io/geofed/geofed:latest
+    # or build it from source:
+    # build: https://github.com/geofed/geofed.git#main
+    restart: unless-stopped
+    environment:
+      GEOFED_ROLE: gemeente
+      GEOFED_URL: https://${GEOFED_HOST:?set GEOFED_HOST in .env}
+      GEOFED_DOMAIN: ${GEOFED_DOMAIN:-}
+      GEOFED_NODE_ID: ${GEOFED_NODE_ID:-}
+      GEOFED_SEEDS: ${GEOFED_SEEDS:-}
+      GEOFED_ADMIN_PASSWORD: ${GEOFED_ADMIN_PASSWORD:?set GEOFED_ADMIN_PASSWORD in .env (at least 10 characters)}
+    volumes:
+      - data:/data
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      GEOFED_HOST: ${GEOFED_HOST}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+volumes: { data: {}, caddy-data: {} }

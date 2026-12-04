@@ -1,0 +1,5 @@
+# Caddy gets and renews the Let's Encrypt certificate for GEOFED_HOST by itself.
+{$GEOFED_HOST} {
+	encode gzip
+	reverse_proxy geofed:8000
+}
