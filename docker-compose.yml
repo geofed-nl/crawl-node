@@ -1,4 +1,5 @@
 # A geofed crawl node with automatic HTTPS. Settings go in .env (copy .env.example).
+# A setting in .env only reaches the node if it is listed under environment below.
 services:
   geofed:
     image: ghcr.io/geofed-nl/geofed:latest
@@ -6,12 +7,22 @@ services:
     # build: https://github.com/geofed-nl/geofed.git#main
     restart: unless-stopped
     environment:
-      GEOFED_ROLE: gemeente
+      GEOFED_ROLE: crawl
       GEOFED_URL: https://${GEOFED_HOST:?set GEOFED_HOST in .env}
       GEOFED_DOMAIN: ${GEOFED_DOMAIN:-}
       GEOFED_NODE_ID: ${GEOFED_NODE_ID:-}
       GEOFED_SEEDS: ${GEOFED_SEEDS:-}
       GEOFED_ADMIN_PASSWORD: ${GEOFED_ADMIN_PASSWORD:?set GEOFED_ADMIN_PASSWORD in .env (at least 10 characters)}
+      # optional; the defaults are geofed's own (see .env.example)
+      GEOFED_INDEX: ${GEOFED_INDEX:-memory}
+      GEOFED_GEOCODER: ${GEOFED_GEOCODER:-pdok}
+      GEOFED_PDOK: ${GEOFED_PDOK:-https://api.pdok.nl/bzk/locatieserver/search/v3_1}
+      GEOFED_NOMINATIM: ${GEOFED_NOMINATIM:-https://nominatim.openstreetmap.org/reverse}
+      GEOFED_TIMEOUT: ${GEOFED_TIMEOUT:-2.0}
+      GEOFED_GOSSIP_INTERVAL: ${GEOFED_GOSSIP_INTERVAL:-1.0}
+      GEOFED_FAIL_AFTER: ${GEOFED_FAIL_AFTER:-5.0}
+      GEOFED_RESULT_CACHE: ${GEOFED_RESULT_CACHE:-256}
+      GEOFED_LOG: ${GEOFED_LOG:-INFO}
     volumes:
       - data:/data
   caddy:
