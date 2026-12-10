@@ -44,6 +44,8 @@ Logged in, you see what visitors don't:
 
 For a long crawl list, set `GEOFED_INDEX=sqlite`. The index then lives on disk (`index.sqlite`) instead of in memory. The first start takes the documents over from `docs.jsonl` once. **Instellingen → Systeem** shows which index is in use.
 
+The page's language is `GEOFED_LANG` (default `nl`). To serve it in more than one, list them in `GEOFED_LANGS`, e.g. `nl,en`: visitors then get their browser's language and can switch. Each language needs texts in geofed ([Languages](https://github.com/geofed-nl/geofed#languages)); so far there is Dutch.
+
 ## Under a domain
 
 If the federation runs under one domain (e.g. `geofed.nl`), its DNS owner gives this node its name, for example `vught.noord-brabant.geofed.nl`. Set `GEOFED_HOST` to that name and `GEOFED_DOMAIN` to the domain. See [docs/DEPLOY.md](https://github.com/geofed-nl/geofed/blob/main/docs/DEPLOY.md).
